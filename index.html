@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <title>Bintang Biru Run</title>
-<meta name="claude:search" content="Game platformer 2D gaya Mario Bros dengan 3 level: siang, sore, malam. Striker berambut putih berjersey biru lari, lompat, kumpulkan koin, injak bola jahat dan burung, hindari duri, api dari atas dan bawah, laser, ikan di jurang, panjat tangga blok, tanaman pemakan, gergaji, kura-kura, efek suara, joystick analog di layar, bola ungu roh pelindung kebal 10 detik dengan tangan dan pedang yang menebas apa saja, lalu capai bendera. Ada tombol sentuh dan keyboard.">
+<meta name="claude:search" content="Game platformer 2D gaya Mario Bros dengan 3 level: siang, sore, malam. Striker berambut putih berjersey biru lari, lompat, kumpulkan koin, injak bola jahat dan burung, hindari duri, api dari atas dan bawah, laser, ikan di jurang, panjat tangga blok, tanaman pemakan, gergaji, kura-kura, efek suara, tombol kontrol transparan di layar, bola ungu roh pelindung kebal 10 detik dengan tangan dan pedang yang menebas apa saja, lalu capai bendera. Ada tombol sentuh dan keyboard.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#171b36">
 <meta name="mobile-web-app-capable" content="yes">
@@ -21,19 +21,20 @@ canvas{width:100%;max-width:960px;aspect-ratio:2/1;border-radius:12px;background
 button{font:inherit;font-size:20px;background:var(--btn);color:var(--btnt);border:0;border-radius:14px;min-width:76px;height:64px;padding:0 18px;touch-action:none}
 button:active{opacity:.7}
 p{margin:0;font-size:13px;opacity:.75;text-align:center}
+.pad button{width:clamp(64px,19vw,104px);height:clamp(56px,15vw,80px)}
+.tb{background:#7b4dff!important;color:#fff!important}
 .wrap{position:relative;width:100%;max-width:960px}
 .wrap canvas{width:100%;max-width:none}
-.js{position:absolute;left:3%;bottom:7%;width:24%;max-width:140px;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.55);touch-action:none}
-.kn{position:absolute;left:27%;top:27%;width:46%;height:46%;border-radius:50%;background:rgba(255,255,255,.7);box-shadow:0 2px 6px rgba(0,0,0,.3);pointer-events:none}
-.bt{position:absolute;right:3%;bottom:7%;display:flex;gap:10px;align-items:flex-end}
-.bt button{min-width:0;height:auto;padding:0;width:clamp(50px,14vw,82px);aspect-ratio:1;border-radius:50%;font-size:12px;opacity:.85;border:2px solid rgba(255,255,255,.6);-webkit-touch-callout:none}
-.bt .b1{width:clamp(60px,17vw,96px);font-size:14px}
+.pad{position:absolute;left:0;right:0;bottom:0;max-width:none;width:auto;box-sizing:border-box;padding:0 2.5% 3%;align-items:flex-end;background:none;pointer-events:none}
+.pad div{pointer-events:none}
+.pad button{pointer-events:auto;width:clamp(46px,12vw,80px);height:clamp(46px,12vw,80px);min-width:0;padding:0;border-radius:50%;font-size:clamp(11px,3vw,15px);opacity:.5;border:2px solid rgba(255,255,255,.75);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.pad button:active{opacity:.9}
+@media (orientation:landscape) and (max-height:520px){h1,p{display:none}.wrap{width:min(100%,calc((100vh - 24px)*2))}.pad button{width:clamp(44px,17vh,68px);height:clamp(44px,17vh,68px)}}
 </style></head><body>
 <h1>Bintang Biru Run</h1>
 <div class="wrap"><canvas id="g"></canvas>
-<div class="js" id="js"><div class="kn" id="kn"></div></div>
-<div class="bt"><button data-k="a" style="background:#7b4dff;color:#fff">Tebas</button><button data-k="j" class="b1">Lompat</button></div></div>
-<p>Hindari duri, api, laser, ikan, gergaji, tanaman pemakan, dan jurang. Injak bola, kura-kura, dan burung. Ambil bola ungu: kebal 10 detik dan pedang roh (tombol Tebas / X). Joystick kiri untuk gerak, tombol kanan untuk lompat dan tebas. Keyboard: panah / WASD / spasi / X. Pedang roh juga menghancurkan blok.</p>
+<div class="pad"><div><button data-k="l">←</button><button data-k="r">→</button></div><div><button data-k="a" class="tb">Tebas</button><button data-k="j">Lompat</button></div></div></div>
+<p>Hindari duri, api, laser, ikan, gergaji, tanaman pemakan, dan jurang. Injak bola, kura-kura, dan burung. Ambil bola ungu: kebal 10 detik dan pedang roh (tombol Tebas / X). Tombol transparan di layar: ← → untuk gerak, Lompat dan Tebas di kanan. Keyboard: panah / WASD / spasi / X. Pedang roh juga menghancurkan blok.</p>
 <script>
 const c=document.getElementById('g'),ctx=c.getContext('2d'),W=640,H=320,GY=272;
 function rs(){const d=Math.min(Math.max(devicePixelRatio||1,2),3),w=c.clientWidth;c.width=Math.round(w*d);c.height=Math.round(w*d/2);ctx.setTransform(c.width/W,0,0,c.width/W,0,0)}
@@ -42,8 +43,8 @@ const TH=[{n:'Siang',sk:['#3cb9e6','#dcf8fb'],hill:'#6fcf6a',h2:'#9be3a0',cl:'#f
 {n:'Sore',sk:['#4b3a85','#ff9a5c'],hill:'#7a3f6e',h2:'#a2557a',cl:'rgba(255,190,160,.85)',wt:'#b9507a'},
 {n:'Malam',sk:['#050818','#1a2160'],hill:'#141a40',h2:'#1d2658',cl:'rgba(120,130,190,.35)',wt:'#1a3a8a'}];
 function rng(s){return()=>(s=s*16807%2147483647)/2147483647}
-function gen(n){const r=rng(n*977+13),R=(a,b)=>a+r()*(b-a),L={gr:[],pf:[],bl:[],mps:[],sp:[],fr:[],lz:[],en:[],bd:[],fs:[],wg:[],cf:[],cn:[],pp:[],sw:[],it:[]},ns=4+n;let x=0;
-for(let i=0;i<ns;i++){const len=Math.round(R(520,760)+(i?0:140)),end=x+len;L.gr.push([x,end]);if(i===1||i===3)L.it.push({x:x+70,y:GY-46,got:0});let c=x+(i?130:240);
+function gen(n){const r=rng(n*977+13),R=(a,b)=>a+r()*(b-a),L={gr:[],pf:[],bl:[],mps:[],sp:[],fr:[],lz:[],en:[],bd:[],fs:[],wg:[],cf:[],cn:[],pp:[],sw:[],it:[]},ns=4+n,io=1+Math.floor(r()*(ns-2));let x=0;
+for(let i=0;i<ns;i++){const len=Math.round(R(520,760)+(i?0:140)),end=x+len;L.gr.push([x,end]);if(i===io)L.it.push({x:x+70,y:GY-46,got:0});let c=x+(i?130:240);
 while(c<end-150){const k=r(),k2=r();c=Math.round(c)-34;if(c<x+90)c=x+90;if(k2<.2){L.pp.push({x:c,o:Math.round(R(0,200))});c+=250;continue}if(k2<.34){L.sw.push({x:c,a:c,b:c+110,d:1,s:1.6+n*.3});c+=250;continue}
 if(k<.2){const w=r()<.5?48:64;L.sp.push([c,w]);c+=w+150}
 else if(k<.3){L.fr.push({x:c,o:Math.round(R(0,200))});c+=190}
@@ -227,11 +228,6 @@ addEventListener('keyup',e=>{const k=km[e.key];if(k)inp[k]=0});
 document.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;
 b.addEventListener('pointerdown',e=>{e.preventDefault();press(k);tap()});
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>inp[k]=0))});
-const js=document.getElementById('js'),kn=document.getElementById('kn');let jid=null;
-function jm(e){const r=js.getBoundingClientRect(),R=r.width/2;let dx=e.clientX-(r.left+R),dy=e.clientY-(r.top+R);const m=Math.hypot(dx,dy);if(m>R){dx*=R/m;dy*=R/m}kn.style.transform='translate('+dx+'px,'+dy+'px)';const v=dx/R;ax=Math.abs(v)<.18?0:v}
-js.addEventListener('pointerdown',e=>{e.preventDefault();jid=e.pointerId;js.setPointerCapture(e.pointerId);unlock();tap();jm(e)});
-js.addEventListener('pointermove',e=>{if(e.pointerId===jid)jm(e)});
-['pointerup','pointercancel'].forEach(ev=>js.addEventListener(ev,e=>{if(e.pointerId===jid){jid=null;ax=0;kn.style.transform=''}}));
 c.addEventListener('pointerdown',tap);
 init();requestAnimationFrame(loop);
 </script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
